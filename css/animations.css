@@ -1,0 +1,1133 @@
+/* ============================================
+   ✨ MMCONTADOR - ANIMACIONES Y MICROINTERACCIONES
+   ============================================
+   Descripción: Keyframes, scroll reveal,
+   hover effects, transiciones y animaciones
+   delicadas para una experiencia premium.
+   Metodología: BEM (Block Element Modifier)
+   Enfoque: Animaciones sutiles y elegantes
+   ============================================ */
+
+
+/* ============================================
+   📋 ÍNDICE DE CONTENIDO
+   ============================================
+   1.  Keyframes Principales
+   2.  Scroll Reveal (Intersection Observer)
+   3.  Animaciones del Hero
+   4.  Animaciones de Cards
+   5.  Animaciones de Botones
+   6.  Animaciones del Navbar
+   7.  Animaciones del Proceso
+   8.  Animaciones del Slider
+   9.  Animaciones del FAQ
+   10. Animaciones del Footer
+   11. Animaciones de Botones Flotantes
+   12. Utilidades de Animación
+   ============================================ */
+
+
+/* ============================================
+   1️⃣ KEYFRAMES PRINCIPALES
+   ============================================ */
+
+/* ---------- Float suave (elementos flotantes) ---------- */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+    }
+    25% {
+        transform: translateY(-20px) translateX(10px);
+    }
+    50% {
+        transform: translateY(-10px) translateX(-10px);
+    }
+    75% {
+        transform: translateY(-30px) translateX(5px);
+    }
+}
+
+/* ---------- Float ilustración hero ---------- */
+@keyframes floatIllustration {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* ---------- Float cards de beneficios ---------- */
+@keyframes floatCard1 {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+
+@keyframes floatCard2 {
+    0%, 100% {
+        transform: translateY(0) rotate(3deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(-2deg);
+    }
+}
+
+@keyframes floatCard3 {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+@keyframes floatCard4 {
+    0%, 100% {
+        transform: translateY(0) rotate(2deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(-3deg);
+    }
+}
+
+/* ---------- Pulse (WhatsApp flotante) ---------- */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4),
+                    0 0 0 0 rgba(37, 211, 102, 0.6);
+    }
+    70% {
+        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4),
+                    0 0 0 20px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4),
+                    0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* ---------- Scroll bounce (indicador hero) ---------- */
+@keyframes scrollBounce {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(-50%) translateY(10px);
+        opacity: 0.5;
+    }
+}
+
+/* ---------- Fade In Up (scroll reveal) ---------- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Fade In Down ---------- */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Fade In Left ---------- */
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ---------- Fade In Right ---------- */
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ---------- Fade In (simple) ---------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------- Scale In ---------- */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ---------- Rotate In ---------- */
+@keyframes rotateIn {
+    from {
+        opacity: 0;
+        transform: rotate(-10deg) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
+
+/* ---------- Slide In Up (menú móvil) ---------- */
+@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ---------- Shimmer (efecto brillo en botones) ---------- */
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ---------- Glow (resplandor dorado) ---------- */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+    }
+}
+
+/* ---------- Draw line (líneas que se dibujan) ---------- */
+@keyframes drawLine {
+    from {
+        stroke-dashoffset: 1000;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ---------- Spin suave (iconos) ---------- */
+@keyframes spinSlow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Blink (punto activo) ---------- */
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+
+/* ============================================
+   2️⃣ SCROLL REVEAL (Intersection Observer)
+   ============================================ */
+
+/* ---------- Clase base reveal ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- Variantes de dirección ---------- */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal-scale.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.reveal-fade {
+    opacity: 0;
+    transition: opacity 1s ease-out;
+}
+
+.reveal-fade.active {
+    opacity: 1;
+}
+
+/* ---------- Delays escalonados (stagger) ---------- */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+.reveal-delay-7 { transition-delay: 0.7s; }
+.reveal-delay-8 { transition-delay: 0.8s; }
+
+
+/* ============================================
+   3️⃣ ANIMACIONES DEL HERO
+   ============================================ */
+
+/* ---------- Shapes del fondo ---------- */
+.hero__shape {
+    animation-duration: 20s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.hero__shape--1 {
+    animation-name: float;
+}
+
+.hero__shape--2 {
+    animation-name: float;
+    animation-direction: reverse;
+}
+
+.hero__shape--3 {
+    animation-name: float;
+    animation-duration: 30s;
+}
+
+/* ---------- Ilustración hero ---------- */
+.hero__illustration-wrapper {
+    animation: floatIllustration 6s ease-in-out infinite;
+}
+
+/* ---------- SVG del hero - animación de entrada ---------- */
+.hero__svg {
+    animation: fadeIn 1.2s ease-out 0.3s backwards;
+}
+
+/* ---------- Scroll indicator ---------- */
+.hero__scroll {
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+
+.hero__scroll-line {
+    background: linear-gradient(to bottom, var(--color-primary), transparent);
+    animation: fadeIn 1.5s ease-out 1s backwards;
+}
+
+/* ---------- Contenido hero - entrada escalonada ---------- */
+.hero__badge {
+    animation: fadeInDown 0.8s ease-out 0.2s backwards;
+}
+
+.hero__title {
+    animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+.hero__subtitle {
+    animation: fadeInUp 0.8s ease-out 0.6s backwards;
+}
+
+.hero__description {
+    animation: fadeInUp 0.8s ease-out 0.8s backwards;
+}
+
+.hero__buttons {
+    animation: fadeInUp 0.8s ease-out 1s backwards;
+}
+
+.hero__stats {
+    animation: fadeInUp 0.8s ease-out 1.2s backwards;
+}
+
+
+/* ============================================
+   4️⃣ ANIMACIONES DE CARDS
+   ============================================ */
+
+/* ---------- Service Cards ---------- */
+.service-card {
+    transition: transform var(--transition-base),
+                box-shadow var(--transition-base),
+                border-color var(--transition-base);
+}
+
+.service-card::before {
+    transition: transform var(--transition-base);
+}
+
+.service-card__icon {
+    transition: all var(--transition-base);
+}
+
+.service-card__link i {
+    transition: transform var(--transition-base);
+}
+
+/* ---------- Why Us Items ---------- */
+.why-us__item {
+    transition: all var(--transition-base);
+}
+
+.why-us__icon {
+    transition: all var(--transition-base);
+}
+
+/* ---------- Process Steps ---------- */
+.process__step-icon {
+    transition: all var(--transition-base);
+}
+
+.process__step-number {
+    transition: color var(--transition-base);
+}
+
+.process__step:hover .process__step-number {
+    color: var(--color-primary);
+}
+
+/* ---------- Benefits Cards ---------- */
+.benefits__card {
+    transition: all var(--transition-base);
+}
+
+/* ---------- Indicator Cards ---------- */
+.indicator {
+    transition: all var(--transition-base);
+}
+
+.indicator__icon {
+    transition: transform var(--transition-base);
+}
+
+.indicator:hover .indicator__icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* ---------- Testimonials ---------- */
+.testimonial {
+    transition: transform var(--transition-base),
+                box-shadow var(--transition-base);
+}
+
+.testimonial:hover {
+    transform: translateY(-4px);
+}
+
+
+/* ============================================
+   5️⃣ ANIMACIONES DE BOTONES
+   ============================================ */
+
+/* ---------- Botón primario - efecto ripple ---------- */
+.btn--primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn--primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease-out, height 0.6s ease-out;
+}
+
+.btn--primary:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ---------- Botón outline - efecto fill ---------- */
+.btn--outline {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn--outline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--color-primary);
+    transition: left var(--transition-base);
+    z-index: -1;
+}
+
+.btn--outline:hover::before {
+    left: 0;
+}
+
+/* ---------- Botón WhatsApp - pulse continuo ---------- */
+.whatsapp-float {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ---------- Botón volver arriba - hover ---------- */
+.scroll-top {
+    transition: all var(--transition-base);
+}
+
+.scroll-top:hover {
+    transform: translateY(-4px);
+}
+
+
+/* ============================================
+   6️⃣ ANIMACIONES DEL NAVBAR
+   ============================================ */
+
+/* ---------- Navbar scroll state ---------- */
+.navbar {
+    transition: all var(--transition-base);
+}
+
+.navbar.scrolled {
+    transition: background var(--transition-base),
+                box-shadow var(--transition-base),
+                border-color var(--transition-base);
+}
+
+/* ---------- Logo hover ---------- */
+.navbar__logo {
+    transition: transform var(--transition-base);
+}
+
+.navbar__logo:hover {
+    transform: scale(1.03);
+}
+
+.navbar__logo-icon {
+    transition: transform var(--transition-base);
+}
+
+.navbar__logo:hover .navbar__logo-icon {
+    transform: rotate(-5deg);
+}
+
+/* ---------- Links con underline animado ---------- */
+.navbar__link {
+    transition: color var(--transition-base);
+}
+
+.navbar__link::after {
+    transition: width var(--transition-base);
+}
+
+/* ---------- Toggle botón móvil ---------- */
+.navbar__toggle-bar {
+    transition: all var(--transition-base);
+}
+
+/* ---------- Menú móvil - items con stagger ---------- */
+.navbar__menu.active .navbar__item {
+    animation: slideInUp 0.4s ease-out backwards;
+}
+
+.navbar__menu.active .navbar__item:nth-child(1) { animation-delay: 0.05s; }
+.navbar__menu.active .navbar__item:nth-child(2) { animation-delay: 0.1s; }
+.navbar__menu.active .navbar__item:nth-child(3) { animation-delay: 0.15s; }
+.navbar__menu.active .navbar__item:nth-child(4) { animation-delay: 0.2s; }
+.navbar__menu.active .navbar__item:nth-child(5) { animation-delay: 0.25s; }
+.navbar__menu.active .navbar__item:nth-child(6) { animation-delay: 0.3s; }
+
+/* ---------- Theme toggle ---------- */
+.navbar__theme-toggle {
+    transition: all var(--transition-base);
+}
+
+.navbar__theme-toggle:hover {
+    transform: rotate(15deg);
+}
+
+.navbar__theme-toggle i {
+    transition: transform var(--transition-base);
+}
+
+
+/* ============================================
+   7️⃣ ANIMACIONES DEL PROCESO (TIMELINE)
+   ============================================ */
+
+/* ---------- Línea del timeline ---------- */
+.process__timeline::before {
+    transition: background var(--transition-slow);
+}
+
+/* ---------- Steps hover ---------- */
+.process__step-icon {
+    transition: all var(--transition-base);
+}
+
+.process__step:hover .process__step-icon {
+    transform: scale(1.1);
+}
+
+/* ---------- Número del step ---------- */
+.process__step-number {
+    transition: all var(--transition-base);
+}
+
+.process__step:hover .process__step-number {
+    transform: translateX(-50%) scale(1.2);
+    color: var(--color-primary);
+}
+
+
+/* ============================================
+   8️⃣ ANIMACIONES DEL SLIDER (TESTIMONIOS)
+   ============================================ */
+
+/* ---------- Track del slider ---------- */
+.testimonials__track {
+    transition: transform var(--transition-slow);
+}
+
+/* ---------- Dots ---------- */
+.testimonials__dot {
+    transition: all var(--transition-base);
+}
+
+.testimonials__dot:hover {
+    background: var(--color-secondary);
+    transform: scale(1.2);
+}
+
+.testimonials__dot.active {
+    transition: all var(--transition-base);
+}
+
+/* ---------- Botones del slider ---------- */
+.testimonials__btn {
+    transition: all var(--transition-base);
+}
+
+.testimonials__btn:hover {
+    transform: scale(1.1);
+}
+
+.testimonials__btn:active {
+    transform: scale(0.95);
+}
+
+
+/* ============================================
+   9️⃣ ANIMACIONES DEL FAQ (ACCORDION)
+   ============================================ */
+
+/* ---------- Item FAQ ---------- */
+.faq__item {
+    transition: all var(--transition-base);
+}
+
+.faq__item.active {
+    transition: border-color var(--transition-base),
+                box-shadow var(--transition-base);
+}
+
+/* ---------- Pregunta ---------- */
+.faq__question {
+    transition: color var(--transition-base);
+}
+
+/* ---------- Icono + / - ---------- */
+.faq__question i {
+    transition: all var(--transition-base);
+}
+
+.faq__item.active .faq__question i {
+    transform: rotate(45deg);
+    transition: transform var(--transition-base),
+                background var(--transition-base),
+                color var(--transition-base);
+}
+
+/* ---------- Respuesta ---------- */
+.faq__answer {
+    transition: max-height var(--transition-slow);
+}
+
+
+/* ============================================
+   🔟 ANIMACIONES DEL FOOTER
+   ============================================ */
+
+/* ---------- Links del footer ---------- */
+.footer__links a {
+    transition: all var(--transition-base);
+}
+
+.footer__links a:hover {
+    transform: translateX(4px);
+}
+
+/* ---------- Social links ---------- */
+.footer__social-link {
+    transition: all var(--transition-base);
+}
+
+.footer__social-link:hover {
+    transform: translateY(-3px);
+}
+
+/* ---------- Contacto ---------- */
+.footer__contact a {
+    transition: color var(--transition-base);
+}
+
+
+/* ============================================
+   1️⃣1️⃣ ANIMACIONES DE BOTONES FLOTANTES
+   ============================================ */
+
+/* ---------- WhatsApp flotante ---------- */
+.whatsapp-float {
+    transition: transform var(--transition-base),
+                box-shadow var(--transition-base);
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+.whatsapp-float:hover .whatsapp-float__tooltip {
+    opacity: 1;
+    right: 75px;
+}
+
+.whatsapp-float__tooltip {
+    transition: all var(--transition-base);
+}
+
+/* ---------- Scroll top ---------- */
+.scroll-top {
+    transition: opacity var(--transition-base),
+                visibility var(--transition-base),
+                transform var(--transition-base),
+                background var(--transition-base),
+                color var(--transition-base);
+}
+
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-top:hover {
+    transform: translateY(-4px);
+}
+
+
+/* ============================================
+   1️⃣2️⃣ UTILIDADES DE ANIMACIÓN
+   ============================================ */
+
+/* ---------- Clases de animación on-demand ---------- */
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in-down {
+    animation: fadeInDown 0.8s ease-out forwards;
+}
+
+.animate-fade-in-left {
+    animation: fadeInLeft 0.8s ease-out forwards;
+}
+
+.animate-fade-in-right {
+    animation: fadeInRight 0.8s ease-out forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.6s ease-out forwards;
+}
+
+.animate-rotate-in {
+    animation: rotateIn 0.6s ease-out forwards;
+}
+
+/* ---------- Hover lift (elevación al pasar el mouse) ---------- */
+.hover-lift {
+    transition: transform var(--transition-base),
+                box-shadow var(--transition-base);
+}
+
+.hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ---------- Hover grow (crecimiento al pasar el mouse) ---------- */
+.hover-grow {
+    transition: transform var(--transition-base);
+}
+
+.hover-grow:hover {
+    transform: scale(1.05);
+}
+
+/* ---------- Hover glow (resplandor al pasar el mouse) ---------- */
+.hover-glow {
+    transition: box-shadow var(--transition-base);
+}
+
+.hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+}
+
+/* ---------- Hover rotate (rotación al pasar el mouse) ---------- */
+.hover-rotate {
+    transition: transform var(--transition-base);
+}
+
+.hover-rotate:hover {
+    transform: rotate(5deg);
+}
+
+/* ---------- Shimmer text (texto con efecto brillo) ---------- */
+.shimmer-text {
+    background: linear-gradient(
+        90deg,
+        var(--color-primary) 0%,
+        var(--color-accent) 50%,
+        var(--color-primary) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+}
+
+/* ---------- Glow border (borde con resplandor) ---------- */
+.glow-border {
+    position: relative;
+}
+
+.glow-border::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: var(--gradient-accent);
+    border-radius: inherit;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity var(--transition-base);
+    filter: blur(8px);
+}
+
+.glow-border:hover::after {
+    opacity: 0.6;
+}
+
+/* ---------- Loading spinner ---------- */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--color-gray-200);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spinSlow 1s linear infinite;
+}
+
+/* ---------- Punto activo (parpadeo) ---------- */
+.blink-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--color-success);
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+/* ---------- Línea decorativa animada ---------- */
+.animated-line {
+    position: relative;
+    height: 2px;
+    background: var(--color-gray-200);
+    overflow: hidden;
+}
+
+.animated-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-primary);
+    animation: slideLine 2s ease-in-out infinite;
+}
+
+@keyframes slideLine {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+
+/* ============================================
+   🎯 ANIMACIONES ESPECÍFICAS POR SECCIÓN
+   ============================================ */
+
+/* ---------- Indicadores - entrada escalonada ---------- */
+.indicators__grid .indicator:nth-child(1) { transition-delay: 0.1s; }
+.indicators__grid .indicator:nth-child(2) { transition-delay: 0.2s; }
+.indicators__grid .indicator:nth-child(3) { transition-delay: 0.3s; }
+.indicators__grid .indicator:nth-child(4) { transition-delay: 0.4s; }
+
+/* ---------- Servicios - entrada escalonada ---------- */
+.services__grid .service-card:nth-child(1)  { transition-delay: 0.05s; }
+.services__grid .service-card:nth-child(2)  { transition-delay: 0.1s; }
+.services__grid .service-card:nth-child(3)  { transition-delay: 0.15s; }
+.services__grid .service-card:nth-child(4)  { transition-delay: 0.2s; }
+.services__grid .service-card:nth-child(5)  { transition-delay: 0.25s; }
+.services__grid .service-card:nth-child(6)  { transition-delay: 0.3s; }
+.services__grid .service-card:nth-child(7)  { transition-delay: 0.35s; }
+.services__grid .service-card:nth-child(8)  { transition-delay: 0.4s; }
+.services__grid .service-card:nth-child(9)  { transition-delay: 0.45s; }
+.services__grid .service-card:nth-child(10) { transition-delay: 0.5s; }
+.services__grid .service-card:nth-child(11) { transition-delay: 0.55s; }
+.services__grid .service-card:nth-child(12) { transition-delay: 0.6s; }
+
+/* ---------- Why Us - entrada escalonada ---------- */
+.why-us__grid .why-us__item:nth-child(1) { transition-delay: 0.1s; }
+.why-us__grid .why-us__item:nth-child(2) { transition-delay: 0.2s; }
+.why-us__grid .why-us__item:nth-child(3) { transition-delay: 0.3s; }
+.why-us__grid .why-us__item:nth-child(4) { transition-delay: 0.4s; }
+.why-us__grid .why-us__item:nth-child(5) { transition-delay: 0.5s; }
+.why-us__grid .why-us__item:nth-child(6) { transition-delay: 0.6s; }
+.why-us__grid .why-us__item:nth-child(7) { transition-delay: 0.7s; }
+.why-us__grid .why-us__item:nth-child(8) { transition-delay: 0.8s; }
+
+/* ---------- Process - entrada escalonada ---------- */
+.process__timeline .process__step:nth-child(1) { transition-delay: 0.1s; }
+.process__timeline .process__step:nth-child(2) { transition-delay: 0.2s; }
+.process__timeline .process__step:nth-child(3) { transition-delay: 0.3s; }
+.process__timeline .process__step:nth-child(4) { transition-delay: 0.4s; }
+.process__timeline .process__step:nth-child(5) { transition-delay: 0.5s; }
+
+/* ---------- FAQ - entrada escalonada ---------- */
+.faq__accordion .faq__item:nth-child(1) { transition-delay: 0.1s; }
+.faq__accordion .faq__item:nth-child(2) { transition-delay: 0.15s; }
+.faq__accordion .faq__item:nth-child(3) { transition-delay: 0.2s; }
+.faq__accordion .faq__item:nth-child(4) { transition-delay: 0.25s; }
+.faq__accordion .faq__item:nth-child(5) { transition-delay: 0.3s; }
+.faq__accordion .faq__item:nth-child(6) { transition-delay: 0.35s; }
+.faq__accordion .faq__item:nth-child(7) { transition-delay: 0.4s; }
+
+
+/* ============================================
+   🎨 EFECTOS PREMIUM ADICIONALES
+   ============================================ */
+
+/* ---------- Glassmorphism hover ---------- */
+.glass-hover {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all var(--transition-base);
+}
+
+.glass-hover:hover {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* ---------- Gradiente animado ---------- */
+.gradient-animated {
+    background: linear-gradient(
+        135deg,
+        var(--color-primary) 0%,
+        var(--color-secondary) 50%,
+        var(--color-accent) 100%
+    );
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ---------- Parallax suave (se aplica con JS) ---------- */
+.parallax-slow {
+    will-change: transform;
+    transition: transform 0.1s linear;
+}
+
+.parallax-medium {
+    will-change: transform;
+    transition: transform 0.1s linear;
+}
+
+.parallax-fast {
+    will-change: transform;
+    transition: transform 0.1s linear;
+}
+
+
+/* ============================================
+   📱 AJUSTES RESPONSIVOS DE ANIMACIONES
+   ============================================ */
+
+/* ---------- Reducir animaciones en móvil ---------- */
+@media (max-width: 768px) {
+    
+    .hero__shape {
+        animation-duration: 30s;
+    }
+    
+    .hero__illustration-wrapper {
+        animation-duration: 8s;
+    }
+    
+    .benefits__card {
+        animation-duration: 8s;
+    }
+}
+
+/* ---------- Desactivar animaciones si el usuario lo prefiere ---------- */
+@media (prefers-reduced-motion: reduce) {
+    
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale,
+    .reveal-fade {
+        opacity: 1;
+        transform: none;
+    }
+    
+    .hero__shape,
+    .hero__illustration-wrapper,
+    .benefits__card,
+    .whatsapp-float,
+    .hero__scroll {
+        animation: none;
+    }
+
+    html:not(.js-loaded) .reveal,
+html:not(.js-loaded) .reveal-left,
+html:not(.js-loaded) .reveal-right,
+html:not(.js-loaded) .reveal-scale,
+html:not(.js-loaded) .reveal-fade {
+    opacity: 1 !important;
+    transform: none !important;
+}
+}

@@ -1,0 +1,1314 @@
+/* ============================================
+   📱 MMCONTADOR - RESPONSIVE DESIGN
+   ============================================
+   Metodología: Mobile First
+   Breakpoints:
+   - 480px  → Mobile grande
+   - 768px  → Tablet
+   - 1024px → Desktop
+   - 1280px → Desktop grande
+   - 1440px → Large Desktop
+   - 1920px → 4K / Pantallas extra grandes
+   ============================================ */
+
+
+/* ============================================
+   📋 ÍNDICE DE CONTENIDO
+   ============================================
+   1.  Variables Responsive
+   2.  Mobile Grande (min-width: 480px)
+   3.  Tablet (min-width: 768px)
+   4.  Desktop (min-width: 1024px)
+   5.  Desktop Grande (min-width: 1280px)
+   6.  Large Desktop (min-width: 1440px)
+   7.  4K / Extra Large (min-width: 1920px)
+   8.  Orientación y Casos Especiales
+   ============================================ */
+
+
+/* ============================================
+   1️⃣ VARIABLES RESPONSIVE
+   ============================================ */
+:root {
+    /* Espaciados adaptativos */
+    --section-padding-mobile:   4rem;
+    --section-padding-tablet:   5rem;
+    --section-padding-desktop:  6rem;
+    
+    /* Tamaños de tipografía fluida */
+    --fluid-hero-title:         clamp(2.5rem, 6vw, 4.5rem);
+    --fluid-section-title:      clamp(1.875rem, 4vw, 3rem);
+    --fluid-subtitle:           clamp(1.125rem, 2vw, 1.5rem);
+}
+
+
+/* ============================================
+   📱 ESTILOS BASE (MOBILE FIRST)
+   ============================================
+   Estos estilos se aplican en pantallas < 768px
+   ============================================ */
+
+/* ---------- Container ---------- */
+.container {
+    padding: 0 1.25rem;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    height: 70px;
+}
+
+.navbar__container {
+    padding: 0 1.25rem;
+}
+
+.navbar__logo-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+}
+
+.navbar__logo-text strong {
+    font-size: 1.125rem;
+}
+
+.navbar__logo-text span {
+    font-size: 0.65rem;
+}
+
+/* Menú móvil - oculto por defecto */
+.navbar__menu {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 2rem 1.5rem;
+    transform: translateX(100%);
+    transition: transform var(--transition-base);
+    overflow-y: auto;
+    z-index: var(--z-fixed);
+    border-top: 1px solid var(--color-gray-200);
+}
+
+.navbar__menu.active {
+    transform: translateX(0);
+}
+
+.navbar__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+}
+
+.navbar__item {
+    border-bottom: 1px solid var(--color-gray-100);
+}
+
+.navbar__link {
+    display: block;
+    padding: 1.25rem 0;
+    font-size: 1.125rem;
+    font-weight: var(--font-medium);
+}
+
+.navbar__link::after {
+    display: none;
+}
+
+/* Acciones navbar */
+.navbar__cta {
+    display: none;
+}
+
+.navbar__toggle {
+    display: flex;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    min-height: auto;
+    padding: calc(70px + 3rem) 0 3rem;
+}
+
+.hero__container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+}
+
+.hero__content {
+    max-width: 100%;
+}
+
+.hero__title {
+    font-size: var(--fluid-hero-title);
+    font-size: 2.75rem;
+}
+
+.hero__subtitle {
+    font-size: 1.125rem;
+}
+
+.hero__buttons {
+    justify-content: center;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.hero__buttons .btn {
+    width: 100%;
+}
+
+.hero__stats {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    text-align: center;
+    border-top: none;
+    padding-top: 0;
+}
+
+.hero__stat {
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    width: 100%;
+    max-width: 280px;
+}
+
+.hero__illustration-wrapper {
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.hero__scroll {
+    display: none;
+}
+
+/* ---------- Secciones generales ---------- */
+.section {
+    padding: var(--section-padding-mobile) 0;
+}
+
+.section__header {
+    margin-bottom: 3rem;
+}
+
+.section__title {
+    font-size: var(--fluid-section-title);
+    font-size: 2rem;
+}
+
+.section__description {
+    font-size: 1rem;
+}
+
+/* ---------- Indicadores ---------- */
+.indicators {
+    padding: 3rem 0;
+}
+
+.indicators__grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.indicator {
+    padding: 1.5rem;
+}
+
+.indicator__icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+}
+
+.indicator__number {
+    font-size: 1.75rem;
+}
+
+/* ---------- Servicios ---------- */
+.services__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.service-card {
+    padding: 2rem 1.5rem;
+}
+
+.service-card__icon {
+    width: 56px;
+    height: 56px;
+    font-size: 1.5rem;
+}
+
+.service-card__title {
+    font-size: 1.25rem;
+}
+
+/* ---------- ¿Por qué elegirnos? ---------- */
+.why-us__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.why-us__item {
+    padding: 2rem 1.5rem;
+}
+
+.why-us__icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+}
+
+/* ---------- Proceso ---------- */
+.process__timeline {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+.process__timeline::before {
+    /* Línea vertical en móvil */
+    top: 0;
+    bottom: 0;
+    left: 50px;
+    right: auto;
+    width: 2px;
+    height: 100%;
+}
+
+.process__step {
+    text-align: left;
+    padding-left: 100px;
+    min-height: 100px;
+}
+
+.process__step-number {
+    top: 0;
+    left: 0;
+    transform: none;
+    font-size: 0.875rem;
+}
+
+.process__step-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: 80px;
+    height: 80px;
+    font-size: 1.75rem;
+}
+
+/* ---------- Beneficios ---------- */
+.benefits__wrapper {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+.benefits__content .section__title,
+.benefits__content .section__description {
+    text-align: center;
+}
+
+.benefits__content .section__tag {
+    display: block;
+    text-align: center;
+}
+
+.benefits__visual {
+    height: 400px;
+}
+
+.benefits__card {
+    width: 160px;
+    padding: 1.25rem;
+}
+
+.benefits__card i {
+    font-size: 2rem;
+}
+
+.benefits__card span {
+    font-size: 0.875rem;
+}
+
+.benefits__card--1 {
+    top: 0;
+    left: 5%;
+}
+
+.benefits__card--2 {
+    top: 15%;
+    right: 5%;
+}
+
+.benefits__card--3 {
+    bottom: 15%;
+    left: 5%;
+}
+
+.benefits__card--4 {
+    bottom: 0;
+    right: 5%;
+}
+
+/* ---------- Testimonios ---------- */
+.testimonial {
+    padding: 2.5rem 1.5rem;
+}
+
+.testimonial__text {
+    font-size: 1.125rem;
+    padding: 0;
+}
+
+.testimonial__text::before,
+.testimonial__text::after {
+    font-size: 3rem;
+}
+
+.testimonial__avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+}
+
+.testimonial__name {
+    font-size: 1.125rem;
+}
+
+.testimonial__position {
+    font-size: 0.875rem;
+}
+
+.testimonials__btn {
+    width: 42px;
+    height: 42px;
+}
+
+/* ---------- FAQ ---------- */
+.faq__accordion {
+    gap: 1rem;
+}
+
+.faq__question {
+    padding: 1.25rem;
+    font-size: 1rem;
+}
+
+.faq__question i {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+}
+
+.faq__answer p {
+    padding: 0 1.25rem 1.25rem;
+    font-size: 0.9375rem;
+}
+
+/* ---------- CTA Final ---------- */
+.cta-final {
+    padding: 4rem 0;
+}
+
+.cta-final__title {
+    font-size: 2rem;
+}
+
+.cta-final__description {
+    font-size: 1.0625rem;
+}
+
+.cta-final__buttons {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.cta-final__buttons .btn {
+    width: 100%;
+}
+
+.cta-final__info {
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    padding: 3rem 0 2rem;
+}
+
+.footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+}
+
+.footer__logo {
+    justify-content: center;
+}
+
+.footer__social {
+    justify-content: center;
+}
+
+.footer__title::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.footer__contact li {
+    justify-content: center;
+}
+
+.footer__bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+}
+
+/* ---------- Botones flotantes ---------- */
+.whatsapp-float {
+    width: 56px;
+    height: 56px;
+    bottom: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+}
+
+.whatsapp-float__tooltip {
+    display: none;
+}
+
+.scroll-top {
+    width: 44px;
+    height: 44px;
+    bottom: 20px;
+    left: 20px;
+    font-size: 1.125rem;
+}
+
+
+/* ============================================
+   2️⃣ MOBILE GRANDE (min-width: 480px)
+   ============================================ */
+@media (min-width: 480px) {
+    
+    .hero__title {
+        font-size: 3rem;
+    }
+    
+    .hero__buttons {
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .hero__buttons .btn {
+        width: auto;
+    }
+    
+    .hero__stats {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .hero__stat {
+        flex: 1 1 140px;
+        max-width: none;
+    }
+    
+    .indicators__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .services__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .why-us__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .cta-final__buttons {
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .cta-final__buttons .btn {
+        width: auto;
+    }
+    
+    .cta-final__info {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ============================================
+   3️⃣ TABLET (min-width: 768px)
+   ============================================ */
+@media (min-width: 768px) {
+    
+    .container {
+        padding: 0 2rem;
+    }
+    
+    /* ---------- Navbar ---------- */
+    .navbar {
+        height: 80px;
+    }
+    
+    .navbar__menu {
+        position: static;
+        width: auto;
+        height: auto;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        padding: 0;
+        transform: none;
+        overflow: visible;
+        border-top: none;
+    }
+    
+    .navbar__list {
+        flex-direction: row;
+        gap: 2rem;
+    }
+    
+    .navbar__item {
+        border-bottom: none;
+    }
+    
+    .navbar__link {
+        padding: 0.5rem 0;
+        font-size: 0.9375rem;
+    }
+    
+    .navbar__link::after {
+        display: block;
+    }
+    
+    .navbar__cta {
+        display: inline-flex;
+    }
+    
+    .navbar__toggle {
+        display: none;
+    }
+    
+    /* ---------- Hero ---------- */
+    .hero {
+        min-height: 100vh;
+        padding: calc(80px + 5rem) 0 5rem;
+    }
+    
+    .hero__container {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        text-align: left;
+    }
+    
+    .hero__content {
+        max-width: 600px;
+    }
+    
+    .hero__title {
+        font-size: 3.75rem;
+    }
+    
+    .hero__subtitle {
+        font-size: 1.375rem;
+    }
+    
+    .hero__buttons {
+        justify-content: flex-start;
+    }
+    
+    .hero__stats {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: flex-start;
+        text-align: left;
+        border-top: 1px solid var(--color-gray-200);
+        padding-top: 2rem;
+    }
+    
+    .hero__stat {
+        padding: 0;
+        background: transparent;
+        border-radius: 0;
+        max-width: none;
+    }
+    
+    .hero__illustration-wrapper {
+        max-width: 480px;
+    }
+    
+    .hero__scroll {
+        display: flex;
+    }
+    
+    /* ---------- Secciones ---------- */
+    .section {
+        padding: var(--section-padding-tablet) 0;
+    }
+    
+    .section__title {
+        font-size: 2.5rem;
+    }
+    
+    .section__description {
+        font-size: 1.125rem;
+    }
+    
+    /* ---------- Indicadores ---------- */
+    .indicators__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .indicator {
+        padding: 2rem;
+    }
+    
+    /* ---------- Servicios ---------- */
+    .services__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* ---------- ¿Por qué elegirnos? ---------- */
+    .why-us__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* ---------- Proceso ---------- */
+    .process__timeline {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    
+    .process__timeline::before {
+        /* Línea horizontal parcial */
+        top: 50px;
+        left: 15%;
+        right: 15%;
+        height: 2px;
+        width: auto;
+    }
+    
+    .process__step {
+        text-align: center;
+        padding-left: 0;
+        min-height: auto;
+    }
+    
+    .process__step-number {
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .process__step-icon {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin: 0 auto 1.5rem;
+    }
+    
+    /* ---------- Beneficios ---------- */
+    .benefits__wrapper {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+    
+    .benefits__content .section__title,
+    .benefits__content .section__description,
+    .benefits__content .section__tag {
+        text-align: left;
+    }
+    
+    .benefits__visual {
+        height: 480px;
+    }
+    
+    .benefits__card {
+        width: 180px;
+    }
+    
+    /* ---------- Testimonios ---------- */
+    .testimonial {
+        padding: 3rem 2rem;
+    }
+    
+    .testimonial__text {
+        font-size: 1.375rem;
+        padding: 0 3rem;
+    }
+    
+    /* ---------- CTA Final ---------- */
+    .cta-final {
+        padding: 6rem 0;
+    }
+    
+    .cta-final__title {
+        font-size: 2.75rem;
+    }
+    
+    .cta-final__description {
+        font-size: 1.25rem;
+    }
+    
+    /* ---------- Footer ---------- */
+    .footer {
+        padding: 5rem 0 2rem;
+    }
+    
+    .footer__grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 3rem;
+        text-align: left;
+    }
+    
+    .footer__logo {
+        justify-content: flex-start;
+    }
+    
+    .footer__social {
+        justify-content: flex-start;
+    }
+    
+    .footer__title::after {
+        left: 0;
+        transform: none;
+    }
+    
+    .footer__contact li {
+        justify-content: flex-start;
+    }
+    
+    .footer__bottom {
+        flex-direction: row;
+        text-align: left;
+    }
+    
+    /* ---------- Botones flotantes ---------- */
+    .whatsapp-float {
+        width: 60px;
+        height: 60px;
+        bottom: 30px;
+        right: 30px;
+    }
+    
+    .whatsapp-float__tooltip {
+        display: block;
+    }
+    
+    .scroll-top {
+        width: 50px;
+        height: 50px;
+        bottom: 30px;
+        left: 30px;
+    }
+}
+
+
+/* ============================================
+   4️⃣ DESKTOP (min-width: 1024px)
+   ============================================ */
+@media (min-width: 1024px) {
+    
+    .container {
+        padding: 0 2.5rem;
+    }
+    
+    /* ---------- Navbar ---------- */
+    .navbar__list {
+        gap: 2.5rem;
+    }
+    
+    .navbar__link {
+        font-size: 1rem;
+    }
+    
+    /* ---------- Hero ---------- */
+    .hero__container {
+        gap: 5rem;
+    }
+    
+    .hero__title {
+        font-size: 4.25rem;
+    }
+    
+    .hero__subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .hero__illustration-wrapper {
+        max-width: 560px;
+    }
+    
+    /* ---------- Secciones ---------- */
+    .section {
+        padding: var(--section-padding-desktop) 0;
+    }
+    
+    .section__header {
+        margin-bottom: 4rem;
+    }
+    
+    .section__title {
+        font-size: 3rem;
+    }
+    
+    /* ---------- Indicadores ---------- */
+    .indicators__grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .indicator {
+        padding: 2rem 1.5rem;
+    }
+    
+    /* ---------- Servicios ---------- */
+    .services__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    
+    /* ---------- ¿Por qué elegirnos? ---------- */
+    .why-us__grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* ---------- Proceso ---------- */
+    .process__timeline {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1rem;
+    }
+    
+    .process__timeline::before {
+        left: 10%;
+        right: 10%;
+    }
+    
+    .process__step-icon {
+        width: 100px;
+        height: 100px;
+        font-size: 2rem;
+    }
+    
+    /* ---------- Beneficios ---------- */
+    .benefits__wrapper {
+        gap: 5rem;
+    }
+    
+    .benefits__visual {
+        height: 500px;
+    }
+    
+    .benefits__card {
+        width: 200px;
+        padding: 1.75rem;
+    }
+    
+    .benefits__card i {
+        font-size: 2.5rem;
+    }
+    
+    /* ---------- Testimonios ---------- */
+    .testimonial {
+        padding: 3.5rem 3rem;
+    }
+    
+    .testimonial__text {
+        font-size: 1.5rem;
+    }
+    
+    /* ---------- CTA Final ---------- */
+    .cta-final {
+        padding: 7rem 0;
+    }
+    
+    .cta-final__title {
+        font-size: 3.25rem;
+    }
+    
+    /* ---------- Footer ---------- */
+    .footer__grid {
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        gap: 3.5rem;
+    }
+}
+
+
+/* ============================================
+   5️⃣ DESKTOP GRANDE (min-width: 1280px)
+   ============================================ */
+@media (min-width: 1280px) {
+    
+    .container {
+        padding: 0 3rem;
+    }
+    
+    .hero__title {
+        font-size: 4.5rem;
+    }
+    
+    .section__title {
+        font-size: 3.25rem;
+    }
+    
+    .indicator {
+        padding: 2.5rem 2rem;
+    }
+    
+    .indicator__number {
+        font-size: 2.25rem;
+    }
+    
+    .service-card {
+        padding: 2.5rem;
+    }
+    
+    .service-card__icon {
+        width: 72px;
+        height: 72px;
+        font-size: 1.75rem;
+    }
+    
+    .service-card__title {
+        font-size: 1.375rem;
+    }
+    
+    .why-us__item {
+        padding: 2.5rem 1.5rem;
+    }
+    
+    .why-us__icon {
+        width: 80px;
+        height: 80px;
+        font-size: 1.75rem;
+    }
+    
+    .cta-final__title {
+        font-size: 3.5rem;
+    }
+}
+
+
+/* ============================================
+   6️⃣ LARGE DESKTOP (min-width: 1440px)
+   ============================================ */
+@media (min-width: 1440px) {
+    
+    :root {
+        --container-max: 1320px;
+    }
+    
+    .hero__title {
+        font-size: 4.75rem;
+    }
+    
+    .section__title {
+        font-size: 3.5rem;
+    }
+    
+    .hero__illustration-wrapper {
+        max-width: 620px;
+    }
+    
+    .testimonial {
+        padding: 4rem 4rem;
+    }
+}
+
+
+/* ============================================
+   7️⃣ 4K / EXTRA LARGE (min-width: 1920px)
+   ============================================ */
+@media (min-width: 1920px) {
+    
+    :root {
+        --container-max: 1440px;
+        --text-base: 1.125rem;
+    }
+    
+    .hero__title {
+        font-size: 5.5rem;
+    }
+    
+    .section__title {
+        font-size: 4rem;
+    }
+    
+    .hero__illustration-wrapper {
+        max-width: 700px;
+    }
+    
+    .indicator__number {
+        font-size: 2.5rem;
+    }
+    
+    .service-card__title {
+        font-size: 1.5rem;
+    }
+    
+    .cta-final__title {
+        font-size: 4rem;
+    }
+}
+
+
+/* ============================================
+   8️⃣ ORIENTACIÓN Y CASOS ESPECIALES
+   ============================================ */
+
+/* ---------- Landscape en móviles pequeños ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+    
+    .hero {
+        min-height: auto;
+        padding: calc(70px + 2rem) 0 2rem;
+    }
+    
+    .hero__container {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero__illustration {
+        display: none;
+    }
+    
+    .hero__title {
+        font-size: 2.5rem;
+    }
+    
+    .hero__stats {
+        display: none;
+    }
+    
+    .navbar__menu {
+        height: auto;
+        max-height: calc(100vh - 70px);
+    }
+}
+
+/* ---------- Pantallas muy pequeñas (< 360px) ---------- */
+@media (max-width: 360px) {
+    
+    .hero__title {
+        font-size: 2.25rem;
+    }
+    
+    .hero__subtitle {
+        font-size: 1rem;
+    }
+    
+    .section__title {
+        font-size: 1.75rem;
+    }
+    
+    .indicator {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .benefits__card {
+        width: 130px;
+        padding: 1rem;
+    }
+    
+    .benefits__card i {
+        font-size: 1.75rem;
+    }
+    
+    .benefits__card span {
+        font-size: 0.75rem;
+    }
+}
+
+/* ---------- Altura mínima segura para navbar sticky ---------- */
+@media (max-height: 600px) {
+    
+    .hero {
+        min-height: auto;
+    }
+}
+
+/* ---------- Impresión ---------- */
+@media print {
+    
+    .navbar,
+    .whatsapp-float,
+    .scroll-top,
+    .hero__scroll,
+    .hero__background,
+    .cta-final__background {
+        display: none !important;
+    }
+    
+    body {
+        color: #000;
+        background: #fff;
+    }
+    
+    .hero,
+    .section,
+    .cta-final {
+        padding: 1rem 0;
+        page-break-inside: avoid;
+    }
+    
+    .service-card,
+    .indicator,
+    .why-us__item,
+    .testimonial,
+    .faq__item {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+    }
+    
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+    
+    a[href]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+    }
+}
+
+/* ---------- Modo oscuro automático del sistema ---------- */
+@media (prefers-color-scheme: dark) {
+    
+    html:not([data-theme]) {
+        --bg-primary:           #0F172A;
+        --bg-secondary:         #1E293B;
+        --bg-tertiary:          #334155;
+        
+        --text-primary:         #F1F5F9;
+        --text-secondary:       #CBD5E1;
+        --text-tertiary:        #94A3B8;
+        
+        --color-primary:        #3B82F6;
+        --color-primary-dark:   #1E3A8A;
+        
+        --color-gray-50:        #1E293B;
+        --color-gray-100:       #334155;
+        --color-gray-200:       #475569;
+        --color-gray-300:       #64748B;
+    }
+    
+    html:not([data-theme]) body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+    }
+    
+    html:not([data-theme]) .navbar {
+        background: rgba(15, 23, 42, 0.85);
+    }
+    
+    html:not([data-theme]) .navbar.scrolled {
+        background: rgba(15, 23, 42, 0.95);
+        border-bottom-color: var(--color-gray-200);
+    }
+    
+    html:not([data-theme]) .navbar__logo-text strong,
+    html:not([data-theme]) .navbar__link {
+        color: var(--text-primary);
+    }
+    
+    html:not([data-theme]) .navbar__menu {
+        background: rgba(15, 23, 42, 0.98);
+    }
+    
+    html:not([data-theme]) .navbar__item {
+        border-bottom-color: var(--color-gray-200);
+    }
+    
+    html:not([data-theme]) .hero__title,
+    html:not([data-theme]) .section__title,
+    html:not([data-theme]) .service-card__title,
+    html:not([data-theme]) .why-us__title,
+    html:not([data-theme]) .process__step-title,
+    html:not([data-theme]) .benefits__content .section__title,
+    html:not([data-theme]) .testimonial__name,
+    html:not([data-theme]) .faq__question {
+        color: var(--text-primary);
+    }
+    
+    html:not([data-theme]) .hero__subtitle,
+    html:not([data-theme]) .hero__description,
+    html:not([data-theme]) .section__description,
+    html:not([data-theme]) .service-card__description,
+    html:not([data-theme]) .why-us__description,
+    html:not([data-theme]) .process__step-description,
+    html:not([data-theme]) .testimonial__text,
+    html:not([data-theme]) .faq__answer p {
+        color: var(--text-secondary);
+    }
+    
+    html:not([data-theme]) .indicator,
+    html:not([data-theme]) .service-card,
+    html:not([data-theme]) .why-us__item,
+    html:not([data-theme]) .testimonial,
+    html:not([data-theme]) .faq__item,
+    html:not([data-theme]) .benefits__card {
+        background: var(--bg-secondary);
+        border-color: var(--color-gray-200);
+    }
+    
+    html:not([data-theme]) .process__step-icon {
+        background: var(--bg-secondary);
+    }
+    
+    html:not([data-theme]) .hero__stat {
+        background: var(--bg-secondary);
+    }
+    
+    html:not([data-theme]) .btn--outline {
+        color: var(--text-primary);
+        border-color: var(--text-primary);
+    }
+    
+    html:not([data-theme]) .btn--outline:hover {
+        background: var(--text-primary);
+        color: var(--bg-primary);
+    }
+}
+
+/* ---------- Reducir movimiento (accesibilidad) ---------- */
+@media (prefers-reduced-motion: reduce) {
+    
+    .hero__shape,
+    .hero__illustration-wrapper,
+    .benefits__card,
+    .whatsapp-float,
+    .hero__scroll {
+        animation: none !important;
+    }
+    
+    .testimonials__track {
+        transition: none;
+    }
+}
